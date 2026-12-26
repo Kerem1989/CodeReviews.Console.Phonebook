@@ -1,0 +1,44 @@
+﻿using Kerem.Phonebook;
+using Spectre.Console;
+
+var option = AnsiConsole.Prompt(new SelectionPrompt<MenuOptions>().Title("What would you like to do?")
+    .AddChoices(MenuOptions.AddContact, MenuOptions.RemoveContact, MenuOptions.UpdateContact, MenuOptions.ViewContact,
+        MenuOptions.ViewAllContacts, MenuOptions.Quit));
+
+var isAppRunning = true;
+
+while (isAppRunning)
+{
+    switch (option)
+    {
+        case MenuOptions.AddContact:
+            ContactController.AddContact();
+            break;
+        case MenuOptions.RemoveContact:
+            ContactController.RemoveContact();
+            break;
+        case MenuOptions.UpdateContact:
+            ContactController.UpdateContact();
+            break;
+        case MenuOptions.ViewContact:
+            ContactController.GetContactById();
+            break;
+        case MenuOptions.ViewAllContacts:
+            ContactController.GetContacts();
+            break;
+        case MenuOptions.Quit:
+            isAppRunning = false;
+            break;
+    }
+
+}
+
+enum MenuOptions
+{
+    AddContact,
+    RemoveContact,  
+    UpdateContact,
+    ViewContact,
+    ViewAllContacts,
+    Quit
+}
