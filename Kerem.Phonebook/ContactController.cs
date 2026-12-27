@@ -1,10 +1,27 @@
-﻿namespace Kerem.Phonebook;
+﻿using Spectre.Console;
+using SQLitePCL;
+
+namespace Kerem.Phonebook;
 
 public class ContactController
 {
-    public static void AddContact()
+    public readonly ContactContext _context;
+
+    public ContactController(ContactContext context)
     {
-        throw new NotImplementedException();
+        _context = context;
+    }
+    public void AddContact()
+    {
+        Contact contact = new Contact();
+        var name = AnsiConsole.Ask<string>("What is your name?");
+        contact.Name = name;
+        var email = AnsiConsole.Ask<string>("What is your email?");
+        contact.Email = email;
+        var phone = AnsiConsole.Ask<string>("What is your phone number?");
+        contact.Phone = phone;
+        _context.Contacts.Add(contact);
+        _context.SaveChanges();
     }
 
     public static void RemoveContact()
