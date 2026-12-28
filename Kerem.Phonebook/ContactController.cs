@@ -1,18 +1,18 @@
 ﻿using Spectre.Console;
-using SQLitePCL;
 
 namespace Kerem.Phonebook;
 
 public class ContactController
 {
-    public readonly ContactContext _context;
+    private readonly ContactContext Context;
 
     public ContactController(ContactContext context)
     {
-        _context = context;
+        Context = context;
     }
     public void AddContact()
     {
+        
         Contact contact = new Contact();
         var name = AnsiConsole.Ask<string>("What is your name?");
         contact.Name = name;
@@ -20,27 +20,46 @@ public class ContactController
         contact.Email = email;
         var phone = AnsiConsole.Ask<string>("What is your phone number?");
         contact.Phone = phone;
-        _context.Contacts.Add(contact);
-        _context.SaveChanges();
+        Context.Contacts.Add(contact);
+        Context.SaveChanges();
     }
 
-    public static void RemoveContact()
+    public void RemoveContact(Contact contact)
     {
-        throw new NotImplementedException();
+        Context.Contacts.Remove(contact);
+        Context.SaveChanges();
     }
 
-    public static void UpdateContact()
+    public void UpdateContact(Contact contact)
     {
-        throw new NotImplementedException();
+        Context.Update(contact);
+        Context.SaveChanges();
     }
 
-    public static void GetContactById()
+    public Contact GetContactById(int id)
     {
-        throw new NotImplementedException();
+        var contact = Context.Contacts.FirstOrDefault(c => c.Id == id);
+        return contact;
     }
 
-    public static void GetContacts()
+    public List<Contact> GetContacts()
     {
-        throw new NotImplementedException();
+        var contacts = Context.Contacts.ToList();
+        return contacts;
+    }
+
+    public static void ShowContact(Contact contact)
+    {
+        var panel = new Panel(
+            $"Id: {contact.Id} " +
+            $"Name: {contact.Name} " +
+            $"Email: {contact.Email} " +
+            $"Phone Number: {contact.Phone}");
+        panel.Header = new PanelHeader("Contact Info");
+        panel.Padding = new Padding(2, 2, 2, 2);
+        AnsiConsole.Write(panel);
+        Console.WriteLine("Please press any key to continue...");
+        Console.ReadLine();
+        Console.Clear();
     }
 }

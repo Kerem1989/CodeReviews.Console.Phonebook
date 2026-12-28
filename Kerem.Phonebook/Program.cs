@@ -3,6 +3,7 @@ using Spectre.Console;
 
 ContactContext context = new ContactContext();
 ContactController controller = new ContactController(context);
+ContactService contactService = new ContactService(controller);
 var option = AnsiConsole.Prompt(new SelectionPrompt<MenuOptions>().Title("What would you like to do?")
     .AddChoices(MenuOptions.AddContact, MenuOptions.RemoveContact, MenuOptions.UpdateContact, MenuOptions.ViewContact,
         MenuOptions.ViewAllContacts, MenuOptions.Quit));
@@ -15,19 +16,20 @@ while (isAppRunning)
     {
         case MenuOptions.AddContact:
             controller.AddContact();
-            
             break;
         case MenuOptions.RemoveContact:
-            ContactController.RemoveContact();
+            contactService.DeleteContact();
             break;
         case MenuOptions.UpdateContact:
-            ContactController.UpdateContact();
+            contactService.UpdateContact();
             break;
         case MenuOptions.ViewContact:
-            ContactController.GetContactById();
+            var contact = contactService.GetContactOptionInput();
+            ContactController.ShowContact(contact);
             break;
         case MenuOptions.ViewAllContacts:
-            ContactController.GetContacts();
+            var contacts = controller.GetContacts();
+            UserInterface.ShowProductTable(contacts);
             break;
         case MenuOptions.Quit:
             isAppRunning = false;
